@@ -1,0 +1,53 @@
+name: RNG validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rng-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compile
+        run: python -m py_compile vacuum_rng.py
+
+      - name: Self-test
+        run: python vacuum_rng.py --self-test
+
+      - name: Generate demo outputs
+        run: python vacuum_rng.py --demo
+
+      - name: Check demo outputs
+        run: |
+          test -s rng_report.md
+          test -s figures/rng_diagnostics.png
+
+      - name: CLI output smoke test
+        run: |
+          python vacuum_rng.py --bytes 65536 --seed 00112233445566778899aabbccddeeff --out /tmp/rng.bin
+          test "$(wc -c < /tmp/rng.bin)" -eq 65536
