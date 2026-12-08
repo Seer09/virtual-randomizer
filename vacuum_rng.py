@@ -442,19 +442,7 @@ Reproducibility check: the same seed reproduces the identical byte stream
   demonstrated the homodyne vacuum-state QRNG; integrated versions have
   reached 100 Gbps ([PRX Quantum 4, 010330, 2023](https://doi.org/10.1103/PRXQuantum.4.010330)).
 
-The optical head is the only part that cannot be emulated in software. No
-Planck-scale or Casimir hardware is involved.
-
-## 7. Why not Planck foam or the Casimir effect?
-
-- **Planck foam:** no experiment accesses it; any stochastic metric
-  fluctuation would be far below detector noise, and no accepted theory
-  predicts a usable classical random stream.
-- **Casimir effect:** the force is deterministic given plate geometry,
-  temperature, and materials. It is a manifestation of vacuum fluctuations,
-  not a source of independent random events. The dynamical Casimir effect can
-  create real photons, but then the entropy is in the photon measurement, as
-  in any other QRNG.
+The optical head is the only part that cannot be emulated in software.
 
 ## 8. Reproduce
 
