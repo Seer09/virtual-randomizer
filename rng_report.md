@@ -115,6 +115,7 @@ Planck-scale or Casimir hardware is involved.
   not a source of independent random events. The dynamical Casimir effect can
   create real photons, but then the entropy is in the photon measurement, as
   in any other QRNG.
+  (exploration - working on it)
 
 ## 8. Reproduce
 
